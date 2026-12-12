@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>ElectroLab 2.0 | Virtual Electronics Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">ϟ</span><span>Electro<span>Lab</span><small>VIRTUAL ELECTRONICS LAB</small></span></a>
+    <div class="top-actions"><span class="live-dot"></span><span id="statusText">SIMULATOR READY</span><button class="ghost" id="resetBtn">↻ Reset</button></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="eyebrow">WORKSPACE</div>
+      <h2>Circuit library</h2>
+      <p class="muted">Choose an experiment to explore.</p>
+      <div id="circuitList" class="circuit-list"></div>
+      <div class="side-note"><span>✦</span><div><b>Learning mode</b><small>Change values and observe how each circuit responds.</small></div></div>
+    </aside>
+
+    <section class="main-area">
+      <section class="welcome">
+        <div><div class="eyebrow">INTERACTIVE EXPERIMENT</div><h1 id="circuitTitle">Basic LED Circuit</h1><p id="circuitDescription">A simple closed circuit that lights an LED.</p></div>
+        <span class="tag" id="circuitTag">BEGINNER</span>
+      </section>
+
+      <section class="workbench panel">
+        <div class="panel-head"><div><span class="eyebrow">SCHEMATIC VIEW</span><h3>Live circuit</h3></div><span class="canvas-label">DC • EDUCATIONAL MODEL</span></div>
+        <div class="canvas-wrap">
+          <svg id="circuitSvg" viewBox="0 0 760 340" role="img" aria-label="Circuit schematic"></svg>
+        </div>
+        <div class="controls">
+          <button class="primary" id="powerBtn">▶ Run simulation</button>
+          <button class="secondary" id="demoBtn">↻ Reset experiment</button>
+          <span class="control-hint" id="hintText">Press Run simulation to energize the circuit.</span>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel settings">
+          <div class="panel-head"><div><span class="eyebrow">EXPERIMENT CONTROLS</span><h3>Adjust parameters</h3></div></div>
+          <div class="setting-row"><label for="voltage">Supply voltage <b id="voltageValue">9.0 V</b></label><input id="voltage" type="range" min="1" max="18" step="0.5" value="9"></div>
+          <div class="setting-row"><label for="resistance">Resistance <b id="resistanceValue">220 Ω</b></label><input id="resistance" type="range" min="50" max="1000" step="10" value="220"></div>
+          <div class="setting-row"><label for="switchState">Circuit switch</label><button id="switchState" class="toggle" aria-pressed="false">OFF</button></div>
+          <p class="small muted" id="controlNote">Some controls may not affect every experiment.</p>
+        </div>
+        <div class="panel readings">
+          <div class="panel-head"><div><span class="eyebrow">LIVE OUTPUT</span><h3>Measurements</h3></div><span class="measure-icon">⌁</span></div>
+          <div class="metrics">
+            <div class="metric"><span>VOLTAGE</span><strong id="voltageOut">0.00 <i>V</i></strong></div>
+            <div class="metric"><span>CURRENT</span><strong id="currentOut">0.00 <i>mA</i></strong></div>
+            <div class="metric"><span>RESISTANCE</span><strong id="resistanceOut">220 <i>Ω</i></strong></div>
+          </div>
+          <div class="result" id="resultBox"><span class="result-dot"></span><span id="resultText">Simulation stopped. Turn the switch ON and run.</span></div>
+        </div>
+      </section>
+
+      <section class="panel learn">
+        <div class="panel-head"><div><span class="eyebrow">LEARN THE SCIENCE</span><h3 id="learnTitle">How this circuit works</h3></div></div>
+        <p id="learnText">A battery provides electrical energy. When the path is closed, current can flow through the resistor and LED. The resistor limits current to help protect the LED.</p>
+        <div class="formula" id="formula">Ohm’s law: <b>V = I × R</b></div>
+      </section>
+
+      <section class="panel quiz">
+        <div class="panel-head"><div><span class="eyebrow">QUICK KNOWLEDGE CHECK</span><h3>Test yourself</h3></div><span class="tag">1 QUESTION</span></div>
+        <p id="question">What happens when a series circuit is broken at one point?</p>
+        <div id="answers" class="answers"></div>
+        <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
+      </section>
+      <footer>ElectroLab 2.0 · Built for learning STEM & basic electronics · Simplified educational simulations</footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
